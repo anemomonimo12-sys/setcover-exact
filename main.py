@@ -14,6 +14,7 @@ uncovered masks are memoised with the largest depth already proven
 insufficient.
 """
 
+import heapq
 import os
 import sys
 
@@ -121,7 +122,7 @@ def solve_instance(u, masks):
             failed[uncovered] = depth
             return False
         gains = [(s & uncovered).bit_count() for s in sets]
-        if sum(sorted(gains, reverse=True)[:depth]) < n:
+        if sum(heapq.nlargest(depth, gains)) < n:
             failed[uncovered] = depth
             return False
         if depth == 1:
@@ -165,24 +166,20 @@ def solve_instance(u, masks):
 
 
 def solve(data):
-    nums = list(map(int, data.split()))
-    if not nums:
+    nums = map(int, data.split())
+    t = next(nums, None)
+    if t is None:
         return b""
-    t = nums[0]
-    pos = 1
     answers = []
     for _ in range(t):
-        u = nums[pos]
-        m = nums[pos + 1]
-        pos += 2
+        u = next(nums)
+        m = next(nums)
         masks = []
         for _ in range(m):
-            k = nums[pos]
-            pos += 1
+            k = next(nums)
             mask = 0
             for _ in range(k):
-                mask |= 1 << nums[pos]
-                pos += 1
+                mask |= 1 << next(nums)
             masks.append(mask)
         answers.append(str(solve_instance(u, masks)))
     return ("\n".join(answers) + "\n").encode()
