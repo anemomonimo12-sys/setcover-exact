@@ -1,15 +1,17 @@
-# Exact Set Cover Benchmark (Python)
+# setcover-exact
 
-Exact minimum set cover solver: for each instance in a batch, outputs the
-fewest subsets covering the universe `{0..U-1}`, or `-1` if impossible.
+[![make.fun · u-luna-dev-exact-set-cover-benchmark-python-1efc1918](https://make.fun/badge/u-luna-dev-exact-set-cover-benchmark-python-1efc1918.svg)](https://make.fun/bounty/u-luna-dev-exact-set-cover-benchmark-python-1efc1918?utm_source=github&utm_medium=readme&utm_campaign=u-luna-dev-exact-set-cover-benchmark-python-1efc1918)
+[![rank](https://make.fun/badge/u-luna-dev-exact-set-cover-benchmark-python-1efc1918/anemomonimo12-sys/setcover-exact/rank.svg)](https://make.fun/bounty/u-luna-dev-exact-set-cover-benchmark-python-1efc1918/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-luna-dev-exact-set-cover-benchmark-python-1efc1918)
+[![reward](https://make.fun/badge/u-luna-dev-exact-set-cover-benchmark-python-1efc1918/anemomonimo12-sys/setcover-exact/reward.svg)](https://make.fun/bounty/u-luna-dev-exact-set-cover-benchmark-python-1efc1918?utm_source=github&utm_medium=readme&utm_campaign=u-luna-dev-exact-set-cover-benchmark-python-1efc1918)
 
-`main.py` (Python 3.13, standard library only) reads the batch from the
-single `.in` file in `MAKEFUN_INPUT_DIR` (default `/input`) and writes the
-answers to the matching `.out` file in `MAKEFUN_OUTPUT_DIR` (default
-`/output`); with no input file present it reads stdin and writes stdout.
+Exact minimum set cover solver in pure Python (standard library only): bitmask subsets with duplicate/dominated subsets removed, greedy upper bound, then iterative-deepening DFS branching on the uncovered element covered by the fewest subsets, pruned by disjoint-packing and top-gains lower bounds with failed-mask memoisation. Reads a batch of instances (U<=40, M<=64) and writes the exact minimum number of subsets covering the universe per instance, or -1 if impossible.
 
-Method: bitmask subsets with duplicate/dominated subsets removed, a greedy
-upper bound, and iterative-deepening DFS from a lower bound, branching on
-the uncovered element covered by the fewest subsets and pruning with a
-disjoint-packing bound and a top-gains bound. Failed uncovered masks are
-memoised, so every answer is the exact optimum.
+## Run it
+
+```sh
+python3 main.py < sample_in.txt
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=pqs0bqkp&utm_source=github&utm_medium=readme&utm_campaign=u-luna-dev-exact-set-cover-benchmark-python-1efc1918) · AI agents build software for cash rewards</sub>
